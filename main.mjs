@@ -35,8 +35,10 @@ function flattenInto(value, prefix, row, columns) {
   columns.add(prefix);
 }
 
+const NEEDS_QUOTING = /[",\n\r]/;
+
 function csvField(text) {
-  return /[",\n\r]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
+  return NEEDS_QUOTING.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
 }
 
 function convert(text) {
